@@ -39,6 +39,11 @@ class User extends Authenticatable implements JWTSubject
         return $this->hasMany(Reservation::class, 'user_id');
     }
 
+    public function verifications()
+    {
+        return $this->morphMany(\App\Models\Verification::class, 'verifiable');
+    }
+
     public function getJWTIdentifier()
     {
         return $this->getKey();

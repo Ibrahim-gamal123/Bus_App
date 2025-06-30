@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
+use App\Http\Services\VerficationService;
 
 class AuthController extends Controller
 {
@@ -41,6 +42,9 @@ class AuthController extends Controller
                 'level' => $request->level,
                 'user_image' => $imagePath,
             ]);
+
+            // Send verification email after registration
+            (new VerficationService())->sendEmailVerificationCode($user);
 
             return $this->respondWithToken(JWTAuth::fromUser($user), $user);
 
@@ -92,5 +96,68 @@ class AuthController extends Controller
             'expires_in' => JWTAuth::factory()->getTTL() * 60,
             'user' => $user
         ]);
+    }
+
+    // إرسال كود التحقق على البريد بعد التسجيل
+    public function sendVerificationCode(Request $request)
+    {
+        $user = auth()->user();
+        (new VerficationService())->sendEmailVerificationCode($user);
+        return response()->json(['message' => 'Verification code sent to your email.']);
+    }
+
+    // التحقق من كود التفعيل
+    public function verifyCode(Request $request)
+    {
+        $request->validate(['code' => 'required|numeric|min:6']);
+        $user = auth()->user();
+        $verification = $user->verifications()->where([
+            ['type', '=', 'email'],
+            ['code', '=', $request->code],
+            ['uses', '=', 0],
+            ['expired_at', '>', now()],
+        ])->first();
+        if (!$verification) {
+            return response()->json(['error' => 'The code is not valid'], 422);
+        }
+        $user->update(['email_verified_at' => now()]);
+        $verification->update(['uses' => 1]);
+        return response()->json(['message' => 'Email verified successfully.']);
+    }
+
+    // إرسال كود إعادة تعيين كلمة المرور
+    public function forgetPassword(Request $request)
+    {
+        $request->validate(['email' => 'required|email|exists:users,email']);
+        $user = User::where('email', $request->email)->first();
+        (new VerficationService())->sendResetPasswordVerificationCode($user);
+        return response()->json(['message' => 'Reset password code sent to your email.']);
+    }
+
+    // إعادة تعيين كلمة المرور
+    public function resetPassword(Request $request)
+    {
+        $request->validate([
+            'code' => 'required|numeric|min:6',
+            'password' => 'required|min:8|confirmed',
+        ]);
+        $user = User::whereHas('verifications', function($query) use ($request) {
+            $query->where([
+                ['type', '=', 'password'],
+                ['code', '=', $request->code],
+                ['uses', '=', 0],
+                ['expired_at', '>', now()],
+            ]);
+        })->first();
+        if (!$user) {
+            return response()->json(['error' => 'The code is not valid'], 422);
+        }
+        $user->update(['password' => Hash::make($request->password)]);
+        $user->verifications()->where([
+            ['type', '=', 'password'],
+            ['code', '=', $request->code],
+            ['uses', '=', 0],
+        ])->update(['uses' => 1]);
+        return response()->json(['message' => 'Password updated successfully.']);
     }
 }

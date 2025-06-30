@@ -12,7 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        $middleware->alias([
+            'has.verified' => \App\Http\Middleware\HasVerified::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
