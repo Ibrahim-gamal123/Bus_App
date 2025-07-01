@@ -9,15 +9,17 @@ class ReservationSeeder extends Seeder
 {
     public function run()
     {
-        Reservation::create([
-            'user_id' => 1,
-            'bus_id' => 1,
-            'seat_id' => 1, // ✅ ضروري جدا
-            'ticket_number' => 'TICKET-1001',
-            'date' => '2025-07-01',
-            'departure_time' => '07:30:00',
-            'arrival_time' => '09:00:00',
-            'trip_id' => 'TRIP-1',
-        ]);
+        for ($i = 1; $i <= 11; $i++) {
+            \App\Models\Reservation::create([
+                'user_id' => 1,
+                'bus_id' => 1,
+                'seat_id' => $i,
+                'ticket_number' => 'TICKET-100' . ($i-1),
+                'date' => '2025-07-01',
+                'departure_time' => '07:30:00',
+                'arrival_time' => '09:00:00',
+                'trip_id' => 'TRIP-1',
+            ]);
+        }
     }
 }

@@ -19,14 +19,14 @@ return new class extends Migration
             $table->string('bus_type');
             $table->unsignedBigInteger('driver_id');
             $table->unsignedBigInteger('route_id');
-            $table->unsignedBigInteger('busStop_id')->nullable();
+            $table->unsignedBigInteger('bus_stop_id')->nullable();
             $table->string('status')->default('active');
             $table->timestamps();
 
             // Foreign keys
             $table->foreign('driver_id')->references('id')->on('drivers')->onDelete('cascade');
             $table->foreign('route_id')->references('id')->on('routes')->onDelete('cascade');
-            $table->foreign('busStop_id')->references('id')->on('bus_Stops')->onDelete('cascade');
+            $table->foreign('bus_stop_id')->references('id')->on('bus_stops')->onDelete('cascade');
         });
     }
 

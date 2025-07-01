@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
             SeatSeeder::class,
             GarageSeeder::class,
             ReservationSeeder::class,
+            TicketSeeder::class,
         ]);
     }
 }

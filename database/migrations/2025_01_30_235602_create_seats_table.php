@@ -13,8 +13,11 @@ return new class extends Migration
     {
         Schema::create('seats', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('bus_id');
             $table->string('status')->default('available');
             $table->timestamps();
+
+            $table->foreign('bus_id')->references('id')->on('buses')->onDelete('cascade');
         });
     }
 

@@ -47,13 +47,17 @@ class BusController extends Controller
      */
     public function show($id)
     {
-        $bus = Bus::find($id);
+        $bus = Bus::with('route')->find($id);
 
         if (!$bus) {
             return response()->json(['error' => 'Bus not found'], 404);
         }
 
-        return response()->json(['bus' => $bus], 200);
+        $busData = $bus->toArray();
+        $busData['leaving_time'] = $bus->route->leaving_time ?? null;
+        $busData['arrival_time'] = $bus->route->arrival_time ?? null;
+
+        return response()->json(['bus' => $busData], 200);
     }
 
     /**

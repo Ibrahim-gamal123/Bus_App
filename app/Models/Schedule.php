@@ -19,11 +19,11 @@ class Schedule extends Model
 
     public function bus()
     {
-        return $this->belongsTo(Bus::class, 'id');
+        return $this->belongsTo(Bus::class, 'bus_id');
     }
 
     public function route()
     {
-        return $this->belongsTo(Route::class, 'id');
+        return $this->belongsTo(Route::class, 'route_id');
     }
 }

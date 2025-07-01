@@ -27,5 +27,36 @@ class ScheduleSeeder extends Seeder
             'departure_time' => '09:00:00',
             'arrival_time' => '11:30:00',
         ]);
+         Schedule::create([
+            'bus_id' => $bus->id, // ✅ استخدم ID حقيقي
+            'route_id' => $route->id, // ✅ استخدم ID حقيقي
+            'departure_time' => '09:00:00',
+            'arrival_time' => '11:30:00',
+        ]); Schedule::create([
+            'bus_id' => $bus->id, // ✅ استخدم ID حقيقي
+            'route_id' => $route->id, // ✅ استخدم ID حقيقي
+            'departure_time' => '09:00:00',
+            'arrival_time' => '11:30:00',
+        ]); Schedule::create([
+            'bus_id' => $bus->id, // ✅ استخدم ID حقيقي
+            'route_id' => $route->id, // ✅ استخدم ID حقيقي
+            'departure_time' => '09:00:00',
+            'arrival_time' => '11:30:00',
+        ]); Schedule::create([
+            'bus_id' => $bus->id, // ✅ استخدم ID حقيقي
+            'route_id' => $route->id, // ✅ استخدم ID حقيقي
+            'departure_time' => '09:00:00',
+            'arrival_time' => '11:30:00',
+        ]); Schedule::create([
+            'bus_id' => $bus->id, // ✅ استخدم ID حقيقي
+            'route_id' => $route->id, // ✅ استخدم ID حقيقي
+            'departure_time' => '09:00:00',
+            'arrival_time' => '11:30:00',
+        ]); Schedule::create([
+            'bus_id' => $bus->id, // ✅ استخدم ID حقيقي
+            'route_id' => $route->id, // ✅ استخدم ID حقيقي
+            'departure_time' => '09:00:00',
+            'arrival_time' => '11:30:00',
+        ]);
     }
 }

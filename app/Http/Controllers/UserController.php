@@ -67,9 +67,7 @@ class UserController extends Controller
         $validated = Validator::make($request->all(), [
             'name' => 'sometimes|string|max:255',
             'email' => 'sometimes|string|email|max:255|unique:users,email,' . $id,
-            'password' => 'sometimes|string|min:6|confirmed',
             'college' => 'sometimes|string|max:255',
-            'gender' => 'sometimes|string|in:male,female',
             'level' => 'sometimes|string|max:255',
             'user_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);

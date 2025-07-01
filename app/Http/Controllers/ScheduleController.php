@@ -10,7 +10,20 @@ class ScheduleController extends Controller
     // ✅ جلب جميع الجداول الزمنية
     public function index()
     {
-        return response()->json(Schedule::all(), 200);
+        $schedules = \App\Models\Schedule::with(['bus', 'route'])->get();
+        $result = [];
+        foreach ($schedules as $schedule) {
+            $bus = $schedule->bus;
+            $route = $schedule->route;
+            $availableSeats = $bus->seats()->where('status', 'available')->count();
+            $result[] = [
+                'bus_type' => $bus->bus_type == 'AC' ? 'Student Bus' : 'Doctor Bus',
+                'garage' => 'Garage Num. ' . $bus->id . ' ➔' . ($route->end_destination ?? ''),
+                'departure_time' => date('g:i A', strtotime($schedule->departure_time)),
+                'available_seats' => $availableSeats . ' Seat available',
+            ];
+        }
+        return response()->json($result, 200);
     }
 
     // ✅ إنشاء جدول زمني جديد

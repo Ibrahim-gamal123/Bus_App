@@ -15,7 +15,7 @@ class BusSeeder extends Seeder
             'bus_type' => 'AC',
             'driver_id' => 1,
             'route_id' => 1,
-            'busStop_id' => 1,
+            'bus_stop_id' => 1,
             'status' => 'active'
         ]);
 

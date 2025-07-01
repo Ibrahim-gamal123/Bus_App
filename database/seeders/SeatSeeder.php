@@ -9,24 +9,11 @@ class SeatSeeder extends Seeder
 {
     public function run()
     {
-        Seat::create([
-            'status' => 'available',
-        ]);
-
-        Seat::create([
-            'status' => 'reserved',
-        ]);
-
-        Seat::create([
-            'status' => 'available',
-        ]);
-
-        Seat::create([
-            'status' => 'reserved',
-        ]);
-
-        Seat::create([
-            'status' => 'available',
-        ]);
+        for ($i = 1; $i <= 11; $i++) {
+            \App\Models\Seat::create([
+                'status' => 'available',
+                'bus_id' => 1
+            ]);
+        }
     }
 }
