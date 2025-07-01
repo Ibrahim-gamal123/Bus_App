@@ -21,7 +21,9 @@ class User extends Authenticatable implements JWTSubject
         'college',
         'gender',
         'level',
-        'user_image'
+        'user_image',
+        'email_verified_at',
+        'status'
     ];
 
     protected $hidden = [

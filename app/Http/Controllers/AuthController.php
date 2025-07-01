@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 use App\Http\Services\VerficationService;
 
@@ -41,12 +42,23 @@ class AuthController extends Controller
                 'gender' => $request->gender,
                 'level' => $request->level,
                 'user_image' => $imagePath,
+                'status' => 'pending',
             ]);
 
-            // Send verification email after registration
+            // إرسال كود التحقق بعد التسجيل
             (new VerficationService())->sendEmailVerificationCode($user);
 
-            return $this->respondWithToken(JWTAuth::fromUser($user), $user);
+            // إصدار توكن JWT مؤقت
+            $token = JWTAuth::fromUser($user);
+
+            return response()->json([
+                'message' => 'Registration successful. Please check your email for verification code.',
+                'verification_required' => true,
+                'access_token' => $token,
+                'token_type' => 'bearer',
+                'expires_in' => JWTAuth::factory()->getTTL() * 60,
+                'user' => $user
+            ], 201);
 
         } catch (\Exception $exception) {
             return response()->json(['error' => $exception->getMessage()], 500);
@@ -62,13 +74,24 @@ class AuthController extends Controller
             return response()->json(['error' => 'Unauthorized'], 401);
         }
 
-        return $this->respondWithToken($token, auth()->user());
+        $user = Auth::user();
+        
+        // التحقق من تفعيل البريد الإلكتروني
+        if (!$user->email_verified_at) {
+            Auth::logout();
+            return response()->json([
+                'error' => 'Please verify your email address before logging in.',
+                'verification_required' => true
+            ], 403);
+        }
+
+        return $this->respondWithToken($token, $user);
     }
 
     // ✅ استرجاع بيانات المستخدم الحالي
     public function me()
     {
-        return response()->json(auth('api')->user());
+        return response()->json(Auth::user());
     }
 
     // ✅ تسجيل الخروج
@@ -82,7 +105,7 @@ class AuthController extends Controller
     // ✅ تحديث التوكن
     public function refresh()
     {
-        return $this->respondWithToken(JWTAuth::refresh(), auth()->user());
+        return $this->respondWithToken(JWTAuth::refresh(), Auth::user());
     }
 
     /**
@@ -98,19 +121,29 @@ class AuthController extends Controller
         ]);
     }
 
-    // إرسال كود التحقق على البريد بعد التسجيل
-    public function sendVerificationCode(Request $request)
+    // ✅ التحقق من حالة تفعيل البريد الإلكتروني
+    public function checkVerificationStatus()
     {
-        $user = auth()->user();
-        (new VerficationService())->sendEmailVerificationCode($user);
-        return response()->json(['message' => 'Verification code sent to your email.']);
+        $user = Auth::user();
+        
+        if (!$user) {
+            return response()->json(['error' => 'Unauthorized'], 401);
+        }
+
+        return response()->json([
+            'is_verified' => !is_null($user->email_verified_at),
+            'email_verified_at' => $user->email_verified_at
+        ]);
     }
 
     // التحقق من كود التفعيل
     public function verifyCode(Request $request)
     {
-        $request->validate(['code' => 'required|numeric|min:6']);
-        $user = auth()->user();
+        $request->validate(['code' => 'required|numeric|min:4']);
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json(['error' => 'Unauthorized'], 401);
+        }
         $verification = $user->verifications()->where([
             ['type', '=', 'email'],
             ['code', '=', $request->code],
@@ -120,12 +153,11 @@ class AuthController extends Controller
         if (!$verification) {
             return response()->json(['error' => 'The code is not valid'], 422);
         }
-        $user->update(['email_verified_at' => now()]);
+        $user->update(['email_verified_at' => now(), 'status' => 'confirmed']);
         $verification->update(['uses' => 1]);
         return response()->json(['message' => 'Email verified successfully.']);
     }
 
-    // إرسال كود إعادة تعيين كلمة المرور
     public function forgetPassword(Request $request)
     {
         $request->validate(['email' => 'required|email|exists:users,email']);
@@ -134,11 +166,10 @@ class AuthController extends Controller
         return response()->json(['message' => 'Reset password code sent to your email.']);
     }
 
-    // إعادة تعيين كلمة المرور
     public function resetPassword(Request $request)
     {
         $request->validate([
-            'code' => 'required|numeric|min:6',
+            'code' => 'required|numeric|min:4',
             'password' => 'required|min:8|confirmed',
         ]);
         $user = User::whereHas('verifications', function($query) use ($request) {

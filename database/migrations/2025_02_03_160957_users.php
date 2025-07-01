@@ -20,6 +20,8 @@ return new class extends Migration
             $table->string('gender');
             $table->string('level');
             $table->string('user_image')->nullable();
+            $table->timestamp('email_verified_at')->nullable();
+            $table->string('status')->default('pending');
             $table->rememberToken();
             $table->timestamps();
         });
