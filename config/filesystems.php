@@ -67,9 +67,8 @@ return [
     | Symbolic Links
     |--------------------------------------------------------------------------
     |
-    | Here you may configure the symbolic links that will be created when the
-    | `storage:link` Artisan command is executed. The array keys should be
-    | the locations of the links and the values should be their targets.
+    | هنا يمكنك ضبط الروابط الرمزية التي سيتم إنشاؤها عند تنفيذ أوامر Artisan.
+    | يجب أن تكون مفاتيح المصفوفة هي أماكن الروابط وقيمها هي أهدافها.
     |
     */
 
