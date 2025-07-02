@@ -9,7 +9,7 @@ class SeatSeeder extends Seeder
 {
     public function run()
     {
-        for ($i = 1; $i <= 11; $i++) {
+        for ($i = 1; $i <= 50; $i++) {
             \App\Models\Seat::create([
                 'status' => 'available',
                 'bus_id' => 1

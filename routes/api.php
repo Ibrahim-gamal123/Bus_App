@@ -24,6 +24,7 @@ use App\Http\Controllers\TicketController;
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/forget-password', [AuthController::class, 'forgetPassword']);
 
     // ✅ حماية جميع العمليات باستخدام `auth:api`
     Route::middleware('auth:api')->group(function () {
@@ -47,7 +48,6 @@ Route::prefix('auth')->group(function () {
         Route::post('/send-verification-code', [AuthController::class, 'sendVerificationCode']);
         Route::post('/verify-code', [AuthController::class, 'verifyCode']);
         Route::get('/verification-status', [AuthController::class, 'checkVerificationStatus']);
-        Route::post('/forget-password', [AuthController::class, 'forgetPassword']);
         Route::post('/reset-password', [AuthController::class, 'resetPassword']);
         Route::post('/change-password', [UserController::class, 'changePassword']);
     });
