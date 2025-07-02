@@ -30,16 +30,16 @@ class TicketController extends Controller
         }
 
         return response()->json([
-            'name' => $ticket->reservation->user->name,
+            'name' => optional(optional($ticket->reservation)->user)->name ?? '',
             'ticket_number' => $ticket->ticket_number,
             'trip_id' => $ticket->trip_id,
             'booking_date' => $ticket->date,
-            'bus_number' => $ticket->reservation->bus->bus_number,
-            'bus_type' => $ticket->reservation->bus->bus_type,
-            'seat_number' => optional($ticket->reservation->seat)->id,
-            'from' => $ticket->reservation->bus->route->start_destination,
-            'to' => $ticket->reservation->bus->route->end_destination,
-            'total_distance' => $ticket->reservation->bus->route->total_distance . ' km',
+            'bus_number' => optional(optional($ticket->reservation)->bus)->bus_number ?? '',
+            'bus_type' => optional(optional($ticket->reservation)->bus)->bus_type ?? '',
+            'seat_number' => optional(optional($ticket->reservation)->seat)->id ?? '',
+            'from' => optional(optional(optional($ticket->reservation)->bus)->route)->start_destination ?? '',
+            'to' => optional(optional(optional($ticket->reservation)->bus)->route)->end_destination ?? '',
+            'total_distance' => (optional(optional(optional($ticket->reservation)->bus)->route)->total_distance ?? '') . ' km',
             'departure_time' => $ticket->departure_time,
             'arrival_time' => $ticket->arrival_time,
         ]);

@@ -64,6 +64,16 @@ class ReservationController extends Controller
             'trip_id' => $request->trip_id,
         ]);
 
+        // إنشاء التذكرة وربطها بالحجز
+        \App\Models\Ticket::create([
+            'reservation_id' => $reservation->id,
+            'ticket_number' => $reservation->ticket_number,
+            'trip_id' => $reservation->trip_id,
+            'date' => $reservation->date,
+            'departure_time' => $reservation->departure_time,
+            'arrival_time' => $reservation->arrival_time,
+        ]);
+
         // تجهيز بيانات التذكرة كما في التصميم
         $reservation = Reservation::with(['user', 'bus.route', 'seat'])->find($reservation->id);
         $ticket = [
