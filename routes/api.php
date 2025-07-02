@@ -48,7 +48,8 @@ Route::prefix('auth')->group(function () {
         Route::post('/verify-code', [AuthController::class, 'verifyCode']);
         Route::get('/verification-status', [AuthController::class, 'checkVerificationStatus']);
         Route::post('/forget-password', [AuthController::class, 'forgetPassword']);
-    Route::post('/reset-password', [AuthController::class, 'resetPassword']);
+        Route::post('/reset-password', [AuthController::class, 'resetPassword']);
+        Route::post('/change-password', [UserController::class, 'changePassword']);
     });
     
 });

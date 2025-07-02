@@ -48,6 +48,11 @@ class ReservationController extends Controller
             return response()->json(['message' => 'This seat is already booked for this trip!'], 409);
         }
 
+        // تحديث حالة المقعد إلى reserved
+        $seat = \App\Models\Seat::find($request->seat_id);
+        $seat->status = 'reserved';
+        $seat->save();
+
         $reservation = Reservation::create([
             'bus_id' => $request->bus_id,
             'user_id' => $request->user_id,
@@ -59,9 +64,26 @@ class ReservationController extends Controller
             'trip_id' => $request->trip_id,
         ]);
 
+        // تجهيز بيانات التذكرة كما في التصميم
+        $reservation = Reservation::with(['user', 'bus.route', 'seat'])->find($reservation->id);
+        $ticket = [
+            'name' => $reservation->user->name ?? '',
+            'ticket_number' => $reservation->ticket_number,
+            'trip_id' => $reservation->trip_id,
+            'booking_date' => $reservation->date,
+            'bus_number' => $reservation->bus->bus_number ?? '',
+            'bus_type' => $reservation->bus->bus_type ?? '',
+            'seat_number' => $reservation->seat->id ?? '',
+            'from' => $reservation->bus->route->start_destination ?? '',
+            'to' => $reservation->bus->route->end_destination ?? '',
+            'total_distance' => ($reservation->bus->route->total_distance ?? '') . ' km',
+            'departure_time' => $reservation->departure_time,
+            'arrival_time' => $reservation->arrival_time,
+        ];
+
         return response()->json([
             'message' => 'Reservation created successfully!',
-            'reservation' => $reservation->load(['user', 'bus'])
+            'ticket' => $ticket
         ], 201);
     }
 
