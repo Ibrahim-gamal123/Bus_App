@@ -12,6 +12,17 @@ class Seat extends Model
     protected $primarykey = 'id';
     
     protected $fillable = [
+        'bus_id',
         'status'
     ];
+
+    public function bus()
+    {
+        return $this->belongsTo(Bus::class, 'bus_id');
+    }
+
+    public function reservations()
+    {
+        return $this->hasMany(Reservation::class, 'seat_id');
+    }
 }

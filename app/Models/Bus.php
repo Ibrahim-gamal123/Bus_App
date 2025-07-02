@@ -23,14 +23,14 @@ class Bus extends Model
 
     public function driver()
     {
-        return $this->belongsTo(Driver::class , 'id');
+        return $this->belongsTo(Driver::class, 'driver_id');
     }
 
     /**
      */
     public function route()
     {
-        return $this->belongsTo(Route::class , 'id');
+        return $this->belongsTo(Route::class, 'route_id');
     }
 
     /**
@@ -38,7 +38,7 @@ class Bus extends Model
      */
     public function busStop()
     {
-        return $this->belongsTo(BusStop::class , 'id');
+        return $this->belongsTo(BusStop::class, 'bus_stop_id');
     }
 
     /**
@@ -46,6 +46,7 @@ class Bus extends Model
      */
     public function seats()
     {
+        return $this->hasMany(Seat::class, 'bus_id');
         return $this->hasMany(Seat::class , 'id');
     }
 
