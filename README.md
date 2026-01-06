@@ -1,66 +1,181 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🚌 Bus Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A comprehensive bus reservation and management system built with Laravel 11. This RESTful API enables users to book bus tickets, manage routes, schedules, and reservations, while providing administrators with tools to manage buses, drivers, routes, and the entire transportation network.
 
-## About Laravel
+## ✨ Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 🔐 Authentication & Authorization
+- **JWT-based authentication** for secure API access
+- User registration and login
+- Email verification with code-based system
+- Password reset and change functionality
+- Protected routes with middleware
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 🎫 Ticket & Reservation Management
+- Create, view, and manage bus reservations
+- Generate and manage tickets with unique ticket numbers
+- View detailed ticket information including:
+  - Passenger details
+  - Bus information (number, type)
+  - Seat assignments
+  - Route details (origin, destination, distance)
+  - Departure and arrival times
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 🚍 Bus & Route Management
+- **Bus Management**: Add, update, and manage buses with details like:
+  - Bus number and type
+  - Seat capacity
+  - Bus images
+  - Status (active/inactive)
+- **Route Management**: Create and manage routes with:
+  - Start and end destinations
+  - Total distance
+  - Departure and arrival times
+- **Bus Stops**: Manage bus stop locations along routes
 
-## Learning Laravel
+### 📅 Schedule Management
+- Create and manage bus schedules
+- Link schedules to specific buses and routes
+- Track departure and arrival times
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 👥 User Management
+- User profile management
+- Admin panel for user administration
+- Role-based access control
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### 🚗 Fleet Management
+- **Driver Management**: Assign and manage drivers for buses
+- **Garage Management**: Track bus garages and maintenance locations
+- **Seat Management**: Manage seat assignments and availability
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🛠️ Tech Stack
 
-## Laravel Sponsors
+- **Framework**: Laravel 11
+- **PHP**: ^8.2
+- **Authentication**: JWT Auth (php-open-source-saver/jwt-auth)
+- **API**: RESTful API with Laravel Sanctum
+- **Frontend**: Tailwind CSS, Vite
+- **Database**: MySQL/PostgreSQL/SQLite (configurable)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 📋 Requirements
 
-### Premium Partners
+- PHP >= 8.2
+- Composer
+- Node.js & NPM
+- Database (MySQL/PostgreSQL/SQLite)
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## 🚀 Installation
 
-## Contributing
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/busapp.git
+   cd busapp
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+2. **Install PHP dependencies**
+   ```bash
+   composer install
+   ```
 
-## Code of Conduct
+3. **Install Node dependencies**
+   ```bash
+   npm install
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. **Environment setup**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-## Security Vulnerabilities
+5. **Configure database**
+   - Update `.env` file with your database credentials
+   - Run migrations:
+     ```bash
+     php artisan migrate
+     ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+6. **Seed database (optional)**
+   ```bash
+   php artisan db:seed
+   ```
 
-## License
+7. **Start development server**
+   ```bash
+   php artisan serve
+   # Or use the dev script
+   composer run dev
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 📡 API Endpoints
+
+### Authentication
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - User login
+- `POST /api/auth/logout` - User logout (protected)
+- `GET /api/auth/me` - Get current user (protected)
+- `POST /api/auth/refresh` - Refresh JWT token (protected)
+- `POST /api/auth/forget-password` - Request password reset
+- `POST /api/auth/reset-password` - Reset password
+- `POST /api/auth/send-verification-code` - Send verification code
+- `POST /api/auth/verify-code` - Verify email code
+
+### Resources (All protected routes)
+- `GET/POST/PUT/DELETE /api/auth/users` - User management
+- `GET/POST/PUT/DELETE /api/auth/admins` - Admin management
+- `GET/POST/PUT/DELETE /api/auth/buses` - Bus management
+- `GET/POST/PUT/DELETE /api/auth/routes` - Route management
+- `GET/POST/PUT/DELETE /api/auth/reservations` - Reservation management
+- `GET/POST/PUT/DELETE /api/auth/tickets` - Ticket management
+- `GET/POST/PUT/DELETE /api/auth/seats` - Seat management
+- `GET/POST/PUT/DELETE /api/auth/schedules` - Schedule management
+- `GET/POST/PUT/DELETE /api/auth/drivers` - Driver management
+- `GET/POST/PUT/DELETE /api/auth/garages` - Garage management
+- `GET/POST/PUT/DELETE /api/auth/bus_stops` - Bus stop management
+
+## 📁 Project Structure
+
+```
+busapp/
+├── app/
+│   ├── Http/Controllers/     # API Controllers
+│   ├── Models/                # Eloquent Models
+│   ├── Policies/              # Authorization Policies
+│   ├── Enums/                 # Enumerations
+│   ├── Traits/                # Reusable Traits
+│   └── Mail/                  # Email Classes
+├── database/
+│   ├── migrations/            # Database Migrations
+│   └── seeders/               # Database Seeders
+├── routes/
+│   └── api.php                # API Routes
+└── resources/
+    ├── views/                 # Blade Templates
+    ├── js/                    # JavaScript Files
+    └── css/                   # Stylesheets
+```
+
+## 🔒 Security Features
+
+- JWT token-based authentication
+- Password hashing
+- CSRF protection
+- SQL injection prevention (Eloquent ORM)
+- Input validation and sanitization
+- Protected API routes
+
+## 📝 License
+
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📧 Support
+
+For support, email your-email@example.com or open an issue in the repository.
+
+---
+
+Built with ❤️ using Laravel
